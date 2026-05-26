@@ -290,7 +290,7 @@ func (conn *QuicConnection) WriteMessageSync(msg *model.Message) (*model.Message
 
 	// receive response
 	response, err := conn.syncKeeper.WaitResponse(msg, conn.writeDeadline)
-	return &response, nil
+	return &response, err
 }
 
 // WriteMessageAsync send async message
